@@ -1,5 +1,9 @@
 # yaml-language-server: $schema=../../.json_schemas/module.json
 
+# Linux only: pimp.nvim reads stdpath('config'), which is ~/.config/nvim on
+# macOS and %LOCALAPPDATA%\nvim on Windows, not CONFIG_DIR.
+os:
+-   linux
 on_events:
     theme_apply:
     -   action: file

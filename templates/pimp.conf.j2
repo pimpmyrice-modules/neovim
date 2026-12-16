@@ -1,3 +1,4 @@
+{%- set cursorline_bg = normal.bg.adjusted(val="-10") if "light" in mode else normal.bg.adjusted(val="+10") -%}
 {%- set highlights = {
     "Comment": {"fg": muted.bg, "bg": None},
     "Constant": {"fg": term.color7, "bg": None},
@@ -8,6 +9,7 @@
     "Number": {"fg": term.color4, "bg": None},
     "Boolean": {"fg": term.color5, "bg": None},
     "Float": {"fg": term.color6, "bg": None},
+    "@markup.raw.block": {"fg": normal.fg, "bg": normal.bg.adjusted(val="-5")},
 
     "Identifier": {"fg": term.color10, "bg": None},
     "Function": {"fg": term.color4, "bg": None},
@@ -48,9 +50,16 @@
     "WarningMsg": {"fg": term.color14, "bg": None},
     "InfoMsg": {"fg": term.color11, "bg": None},
     "HintMsg": {"fg": term.color10, "bg": None},
+    "DiagnosticError": {"fg": term.color2, "bg": None},
+    "DiagnosticWarn": {"fg": term.color14, "bg": None},
+    "DiagnosticInfo": {"fg": term.color11, "bg": None},
+    "DiagnosticHint": {"fg": term.color10, "bg": None},
 
     "Title": {"fg": term.color11, "bg": None},
-    "CursorLine": {"bg": normal.bg.adjusted(val="-10") if "light" in mode else normal.bg.adjusted(val="+10")},
+    "CursorLine": {"bg": cursorline_bg},
+    "LspReferenceText": {"bg": cursorline_bg},
+    "LspReferenceRead": {"bg": cursorline_bg},
+    "LspReferenceWrite": {"bg": cursorline_bg},
     "CursorColumn": {"fg": term.color15, "bg": None},
     "LineNr": {"fg": muted.bg, "bg": None},
     "CursorLineNr": {"fg": term.color7, "bg": None},
@@ -58,11 +67,12 @@
     "Search": {"fg": secondary.fg, "bg": secondary.bg},
     "IncSearch": {"fg": secondary.fg, "bg": secondary.bg},
     "MatchParen": {"fg": term.color5, "bg": None},
-    "Pmenu": {"fg": term.color15, "bg": None},
-    "PmenuSel": {"fg": term.color3, "bg": None},
+    "Pmenu": {"fg": dialog.fg, "bg": dialog.bg},
+    "PmenuSel": {"fg": primary.fg, "bg": primary.bg},
     "StatusLine": {"fg": term.color4, "bg": None},
     "StatusLineNC": {"fg": term.color8, "bg": None},
     "VertSplit": {"fg": term.color9, "bg": None},
+    "WinSeparator": {"fg": border.inactive, "bg": None},
     "WildMenu": {"fg": term.color2, "bg": None},
     "TabLine": {"fg": term.color6, "bg": None},
     "TabLineSel": {"fg": term.color7, "bg": None},
@@ -71,7 +81,6 @@
     "Cursor": {"fg": term.color0, "bg": term.color15},  
     "VisualNOS": {"fg": term.color2, "bg": None},
 
-    "Underlined": {"fg": term.color12, "bg": None},
     "SpellBad": {"fg": term.color0, "bg": term.color9},
     "SpellCap": {"fg": term.color0, "bg": term.color8},
     "SpellLocal": {"fg": term.color0, "bg": term.color10},
@@ -82,6 +91,7 @@
     "Normal": {"fg": normal.fg, "bg": None},
     "NormalNC": {"fg": normal.fg, "bg": None},
     "NormalFloat": {"fg": normal.fg, "bg": normal.bg},
+    "FloatBorder": {"fg": border.inactive, "bg": normal.bg},
 
     "Conceal": {"fg": muted.bg, "bg": None},
     
@@ -128,6 +138,6 @@
 
 {% for name, colors in highlights.items() -%}
 {% for color_name, color in colors.items() -%}
-{{ name + "|" + color_name }} = {{ colors[color_name] }}
+{{ name + "|" + color_name }} = {{ color.hex if color is not none else "None" }}
 {% endfor %}
 {% endfor %}
