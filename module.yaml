@@ -1,5 +1,6 @@
 # yaml-language-server: $schema=../../.json_schemas/module.json
 
-run:
--   action: file
-    target: '{{config_dir}}/nvim/pimp.conf'
+on_events:
+    theme_apply:
+    -   action: file
+        target: '{{CONFIG_DIR}}/nvim/pimp.conf'
